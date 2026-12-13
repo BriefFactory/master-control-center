@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project": "Kalshi",
+  "canonical_root": "C:/ExampleProjects/kalshi",
+  "generated_at": "2026-10-13T22:00:00Z",
+  "source_files": [{"path": "C:/ExampleProjects/kalshi/portfolio/team/registry.json", "sha256": "fixture-only"}],
+  "tasks": [
+    {"task_id": "FIXTURE-A", "revision": "r2", "state": "active", "owner_chat": "fixture-owner", "next_action": "Read the retained report", "evidence_refs": ["fixture-report"], "authority_required": "manager", "updated_at": "2026-10-13T21:59:00Z"},
+    {"task_id": "FIXTURE-R", "state": "review", "owner_chat": "fixture-owner", "reviewer_chat": "fixture-reviewer", "next_action": "Review the evidence", "authority_required": "none"},
+    {"task_id": "FIXTURE-M", "state": "blocked", "next_action": "Wait for the owner's decision", "blocker": {"summary": "A bounded owner decision is pending", "owner": "Mike"}, "authority_required": {"owner": "Mike", "gate": "data_purchase"}}
+  ]
+}

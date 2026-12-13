@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+dist/
+data/
+validation/*.png
+validation/*.json
+validation/first-design/
+validation/editorial-design/
+validation/rendered/
+validation/*.zip
+*.log

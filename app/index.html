@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Master Control Center</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="portfolio-views.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M8 13h8M8 17h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 6-10 6L2 9zM2 13l10 6 10-6M2 17l10 6 10-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-6 18-4-8-8-4zM11 13 21 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 4H3v13h5v4l5-4h8zM7 8h10M7 12h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v9a3 3 0 0 0 3 3h9M10 5h9v8m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-11 11M10 4H4v16h16v-6"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M3 4h18v14H3zM8 21h8M12 18v3M5 11h4l2-4 3 8 2-4h3"/></symbol>
+    <symbol id="i-meter" viewBox="0 0 24 24"><path d="M3 18a9 9 0 1 1 18 0M12 14l5-6M6 17h12"/><circle cx="12" cy="14" r="1.5"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="m14 4 1 5 4 1 3-3a6 6 0 0 1-8 8l-7 7-4-4 7-7a6 6 0 0 1 4-9z"/></symbol>
+    <symbol id="i-lease" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M8 12h8m-3-3 3 3-3 3M5 7h3M16 17h3"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <header class="desktopbar"><div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><strong>Master Control</strong><span class="desktop-local">LOCAL</span></div><nav id="lane-nav" aria-label="Team tabs"></nav><div class="desktop-controls"><span id="connection-indicator" class="connection-indicator"><span class="status-dot"></span>Connecting</span><button id="refresh-button" class="icon-button" title="Refresh sources" aria-label="Refresh sources"><svg class="icon"><use href="#i-refresh"/></svg></button><button class="button primary" data-action="compose">New task</button></div></header>
+    <div class="workbench">
+      <aside class="sidebar" aria-label="Workspace tools"><nav id="main-nav" aria-label="Views"></nav><span id="team-total" class="hidden"></span><div class="rail-bottom"><button class="icon-button" data-action="move-chat" aria-label="Organize a chat" title="Organize a chat"><svg class="icon"><use href="#i-route"/></svg></button><button class="icon-button" data-action="export" aria-label="Export team report" title="Export team report"><svg class="icon"><use href="#i-download"/></svg></button></div></aside>
+      <div class="workspace">
+        <header class="topbar"><div class="breadcrumb"><strong id="breadcrumb-title">Workspace</strong><span class="toolbar-evidence">Chat activity / saved tasks</span></div><div class="topbar-right"><button class="button quiet small" data-view="overview">4-pane workspace</button><button class="icon-button" data-action="toggle-watchlist" aria-label="Toggle agent watchlist" title="Toggle watchlist"><svg class="icon"><use href="#i-layers"/></svg></button><span id="clock">Eastern time</span></div></header>
+        <main id="main-content" tabindex="-1"><div class="initial-state"><span class="loading-ring"></span><h1>Reading team sources</h1><p>Existing chats and saved tasks will appear in the workspace.</p></div></main>
+        <section class="editor-dock" aria-label="Source and instruction workspace"><div class="editor-resizer" role="separator" tabindex="0" aria-label="Resize agent inspector" aria-orientation="horizontal" aria-valuemin="156" aria-valuemax="480" aria-valuenow="192" title="Drag to make room for a full report"></div><nav class="editor-tabs" aria-label="Bottom workspace"><button data-editor-tab="source">Agent inspector</button><button data-editor-tab="report">Team report</button><button data-editor-tab="next">Next moves</button><button data-editor-tab="activity" class="selected">Activity tape</button><button data-editor-tab="instructions">Instructions</button><span class="editor-note">Drag the divider for more room</span></nav><div id="editor-content" class="editor-content"><p class="muted">Waiting for the first source read.</p></div><section class="instruction-console" aria-label="Instruction console"><label><span>Team</span><select id="console-lane" aria-label="Instruction team"></select></label><label><span>Recipient</span><select id="console-agent" aria-label="Instruction recipient"></select></label><span class="instruction-help">Exact recipient. Review before sending.</span><button class="button primary" data-action="compose">Write instruction <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></section></section>
+        <footer class="statusbar"><span id="footer-status">Reading local evidence</span><span>5-second observer <span class="footer-separator">·</span> <span id="updated-label">Waiting for first update</span></span></footer>
+      </div>
+    </div>
+  </div>
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+</body>
+</html>

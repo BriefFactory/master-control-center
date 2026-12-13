@@ -1,0 +1,16 @@
+const path = require('node:path');
+const CALLER_THREAD = null;
+const lanes = [
+ {id:'kalshi',label:'Kalshi Team',root:'C:/ExampleProjects/kalshi',color:'#6ce6b3',projectId:'9b12d53e-eb90-5ec9-810b-a3c0d5df6af9',sectionId:'295af8e8-51d9-5cd1-ba67-9547d37d0a5e',managerId:'d5bef1c5-c172-5f59-90e5-d7be236fde57',sources:['portfolio/team/registry.json'],reports:'portfolio/team/reports',members:[
+ ['d5bef1c5-c172-5f59-90e5-d7be236fde57','Manager'],['39922df6-4f3c-5bc0-89b3-1077d7e46382','Reliability'],['823f5223-7b4e-51a5-9ded-61d70a31a89f','Engineering'],['d30a37c1-524c-5f81-bb2c-e4e45808bfc9','Research & Learning'],['ff7045fa-c94b-52c0-ba8a-68e19b20e1e5','Command Center'],['a50449e7-dc5a-5c05-b1a5-4ce03d4f56db','Quality Review']]},
+ {id:'prop',label:'Prop Firm Bot Team',root:'C:/ExampleProjects/prop',color:'#b9a2ff',projectId:'afe6966a-6278-5a8d-95e0-2d88622769c8',sectionId:'a2b83c02-bfe7-5500-9176-f64c4b110a9c',managerId:'b18326e0-07f9-5754-b6fc-c9447ebdd8ba',sources:['project/team/follow_up_state.json'],reports:'project/team/reports',members:[
+ ['b18326e0-07f9-5754-b6fc-c9447ebdd8ba','Manager'],['0e070486-b0ac-5d30-8d1c-b9e8f601395c','Reliability'],['a6e76c56-9086-5ad3-8b52-46f67f24a352','Engineering'],['8049808e-d375-5555-abf8-e35168a5c494','Research & Learning'],['e1c4c1eb-76b5-56b5-a89a-0bdcda3c0a4c','App & Experience'],['30b6c1dd-496a-5738-8549-132ed37eff07','Quality Review']]},
+ {id:'cfb',label:'CFB Team',root:'C:/ExampleProjects/cfb',color:'#75bfff',projectId:'1071fe12-769c-5f5c-8981-5df06d865276',sectionId:'d52cd1d3-3ec5-59f5-8d18-f83d178fbb3a',managerId:'f75a5887-5f92-598b-ba5b-d975cf8556f2',sources:['project/WORK.json'],reports:'reports/team',members:[
+ ['f75a5887-5f92-598b-ba5b-d975cf8556f2','Manager'],['abd7b6f7-c497-5170-ab8a-87e3fd494e79','Reliability'],['f4141de0-76a8-5a2b-be59-501bba2560c3','Engineering'],['f55f4c15-6aa3-5e13-b051-e94502b84136','Research & Learning'],['61f87371-3d7d-5e7f-a8ed-fceedf0eac5d','App & Experience'],['169bc593-8cb7-5127-b669-7f565746bfaf','Quality Review']]},
+ {id:'nfl',label:'NFL Team',root:'C:/ExampleProjects/nfl',color:'#ffbd78',projectId:'f4831e7a-9d81-5186-834f-8c20cc8f291c',sectionId:'c5c31a8f-f278-5a5d-8426-566e3eed5e98',managerId:'4fd632ee-840f-5a5c-ae38-ba03499233ff',sources:['C:/ExampleProjects/nfl-manager/project/WORK.json'],reports:'reports',members:[
+ ['4fd632ee-840f-5a5c-ae38-ba03499233ff','Manager'],['a071d59d-52c2-501b-a2b9-37253704d3f1','Reliability'],['2da26af3-2772-5d22-8840-5036946bab01','Engineering'],['8cf27cd4-6f2d-59b2-b251-a09652b2b289','Research & Learning'],['b5a770d9-3df3-5c53-bd78-1f0f05433da4','App & Experience'],['93c4eaae-3244-5324-bfc7-85bfb3776aa1','Quality Review']]}
+];
+function laneById(id) {const lane=lanes.find(l=>l.id===id);if(!lane)throw new Error('Choose one of the four configured teams.');return lane;}
+function findAgent(id) {for(const lane of lanes){const member=lane.members.find(m=>m[0]===id);if(member)return {lane,id,role:member[1]};}throw new Error('Choose an existing team member.');}
+function applicationRoot() {return process.env.MCC_ROOT || (process.resourcesPath && path.basename(process.resourcesPath)==='resources' ? path.resolve(process.resourcesPath,'../../..') : path.resolve(__dirname,'..'));}
+module.exports={lanes,laneById,findAgent,CALLER_THREAD,applicationRoot};
